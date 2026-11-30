@@ -15,6 +15,9 @@ if launchctl print "system/$LABEL" >/dev/null 2>&1; then
 	launchctl bootout "system/$LABEL" || true
 fi
 rm -f "/Library/LaunchDaemons/$LABEL.plist"
+# The helper that installed updates
+launchctl bootout system/org.khylo.update >/dev/null 2>&1 || true
+rm -f /Library/LaunchDaemons/org.khylo.update.plist
 rm -rf /usr/local/khylo
 
 if [ "${1:-}" = "--remove-data" ] && [ -n "$OWNER" ]; then

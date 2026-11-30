@@ -1,0 +1,11 @@
+[Unit]
+Description=Install a Khylo update when one is waiting (checks every two minutes)
+Documentation=https://github.com/khylo-org/khylo
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=2min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

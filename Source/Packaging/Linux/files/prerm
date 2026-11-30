@@ -2,6 +2,8 @@
 set -e
 # Stops on removal; an upgrade restarts it from the new postinst
 if [ "$1" = "remove" ] && [ -d /run/systemd/system ]; then
+    systemctl stop khylo-update.timer || true
+    systemctl disable khylo-update.timer >/dev/null 2>&1 || true
     systemctl stop khylo || true
     systemctl disable khylo >/dev/null 2>&1 || true
 fi

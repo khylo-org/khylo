@@ -6,8 +6,8 @@ so it can read your media folders.
 
 <!-- khylo-downloads:mac -->
 <p align="center">
-<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.25.03/khylo-server-26.11.25.03-macos-arm64.tar.gz"><img alt="Download DEV Mac (Apple silicon)" src="https://img.shields.io/badge/Download%20DEV-Mac%20(Apple%20silicon)-d97732?style=for-the-badge"></a>
-<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.25.03/khylo-server-26.11.25.03-macos-x64.tar.gz"><img alt="Download DEV Mac (Intel)" src="https://img.shields.io/badge/Download%20DEV-Mac%20(Intel)-d97732?style=for-the-badge"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.30.01/khylo-server-26.11.30.01-macos-arm64.tar.gz"><img alt="Download DEV Mac (Apple silicon)" src="https://img.shields.io/badge/Download%20DEV-Mac%20(Apple%20silicon)-d97732?style=for-the-badge"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.30.01/khylo-server-26.11.30.01-macos-x64.tar.gz"><img alt="Download DEV Mac (Intel)" src="https://img.shields.io/badge/Download%20DEV-Mac%20(Intel)-d97732?style=for-the-badge"></a>
 </p>
 <!-- /khylo-downloads -->
 
@@ -83,8 +83,12 @@ Khylo's video converter can use Apple's hardware video engine (VideoToolbox). Kh
 
 ## Updating
 
-Unpack the new download and run `sudo ./install.sh` again. It stops Khylo, replaces the program and starts it. Your library
-and settings are kept.
+Khylo updates itself. When a new version is out, the dashboard's **Update** page says so: choose **Install**, or let Khylo
+install updates by itself at a quiet hour. It checks Khylo's signature, puts the new version in, and goes back to the version it
+had if the new one doesn't start. Your library and settings are kept.
+
+This works from version 26.11.30.01 on. A Khylo installed before that is updated once by hand: unpack the new download and run
+`sudo ./install.sh` again. It stops Khylo, replaces the program and starts it.
 
 ## Removing it
 

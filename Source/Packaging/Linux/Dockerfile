@@ -52,6 +52,7 @@ RUN case "$TARGETARCH" in amd64) arch=linux64 ;; arm64) arch=linuxarm64 ;; esac 
     && rm -rf /tmp/ff
 
 COPY Source/Packaging/Linux/files/khylo.service root/usr/lib/systemd/system/khylo.service
+COPY Source/Packaging/Linux/files/khylo-update.service Source/Packaging/Linux/files/khylo-update.timer root/usr/lib/systemd/system/
 COPY Source/Packaging/Linux/files/khylo.env root/etc/khylo/khylo.env
 COPY Source/Packaging/Linux/files/configure.sh root/usr/lib/khylo/configure.sh
 COPY Source/Packaging/Shared/khylo-mount root/usr/lib/khylo/khylo-mount
@@ -59,9 +60,11 @@ COPY Source/Packaging/Linux/files/postinst Source/Packaging/Linux/files/prerm So
 COPY Source/Packaging/Linux/files/install.sh /tarball/install.sh
 
 RUN chmod 0755 root/opt/khylo/khylo root/usr/lib/khylo/* /scripts/* /tarball/install.sh \
-    && chmod 0644 root/usr/lib/systemd/system/khylo.service root/etc/khylo/khylo.env \
+    && chmod 0644 root/usr/lib/systemd/system/khylo.service root/usr/lib/systemd/system/khylo-update.service \
+       root/usr/lib/systemd/system/khylo-update.timer root/etc/khylo/khylo.env \
     && sed -i 's/\r$//' root/usr/lib/khylo/configure.sh root/usr/lib/khylo/khylo-mount /scripts/* /tarball/install.sh \
-       root/usr/lib/systemd/system/khylo.service root/etc/khylo/khylo.env
+       root/usr/lib/systemd/system/khylo.service root/usr/lib/systemd/system/khylo-update.service \
+       root/usr/lib/systemd/system/khylo-update.timer root/etc/khylo/khylo.env
 
 RUN set -e; \
     version=$(echo "${KHYLO_BUILD}" | sed -E 's/^DEV-V//; s/^DEV$/0.0.0/'); \

@@ -5,13 +5,13 @@ It runs as its own `khylo` user, not as root. There are two downloads:
 
 <!-- khylo-downloads:linux -->
 <p align="center">
-<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.25.03/khylo-server_26.11.25.03_amd64.deb"><img alt="Download DEV Ubuntu, Debian (.deb)" src="https://img.shields.io/badge/Download%20DEV-Ubuntu,%20Debian%20(.deb)-d97732?style=for-the-badge"></a>
-<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.25.03/khylo-server_26.11.25.03_arm64.deb"><img alt="Download DEV Ubuntu, Debian, Arm (.deb)" src="https://img.shields.io/badge/Download%20DEV-Ubuntu,%20Debian,%20Arm%20(.deb)-d97732?style=flat"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.30.01/khylo-server_26.11.30.01_amd64.deb"><img alt="Download DEV Ubuntu, Debian (.deb)" src="https://img.shields.io/badge/Download%20DEV-Ubuntu,%20Debian%20(.deb)-d97732?style=for-the-badge"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.30.01/khylo-server_26.11.30.01_arm64.deb"><img alt="Download DEV Ubuntu, Debian, Arm (.deb)" src="https://img.shields.io/badge/Download%20DEV-Ubuntu,%20Debian,%20Arm%20(.deb)-d97732?style=flat"></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.25.03/khylo-server-26.11.25.03-linux-amd64.tar.gz"><img alt="Download DEV Other Linux (.tar.gz)" src="https://img.shields.io/badge/Download%20DEV-Other%20Linux%20(.tar.gz)-d97732?style=flat"></a>
-<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.25.03/khylo-server-26.11.25.03-linux-arm64.tar.gz"><img alt="Download DEV Other Linux, Arm (.tar.gz)" src="https://img.shields.io/badge/Download%20DEV-Other%20Linux,%20Arm%20(.tar.gz)-d97732?style=flat"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.30.01/khylo-server-26.11.30.01-linux-amd64.tar.gz"><img alt="Download DEV Other Linux (.tar.gz)" src="https://img.shields.io/badge/Download%20DEV-Other%20Linux%20(.tar.gz)-d97732?style=flat"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.30.01/khylo-server-26.11.30.01-linux-arm64.tar.gz"><img alt="Download DEV Other Linux, Arm (.tar.gz)" src="https://img.shields.io/badge/Download%20DEV-Other%20Linux,%20Arm%20(.tar.gz)-d97732?style=flat"></a>
 </p>
 <!-- /khylo-downloads -->
 
@@ -111,7 +111,12 @@ Then restart Khylo. NVIDIA works with NVIDIA's own driver. More in [hardware tra
 
 ## Updating
 
-Install the new package the same way you installed the first one:
+Khylo updates itself. When a new version is out, the dashboard's **Update** page says so: choose **Install**, or let Khylo
+install updates by itself at a quiet hour. It downloads the new package, checks Khylo's signature, installs it the way you
+installed Khylo (the .deb or the .tar.gz), and goes back to the version it had if the new one doesn't start. Your library and
+settings in `/var/lib/khylo`, and your edits in `/etc/khylo/khylo.env`, are kept.
+
+This works from version 26.11.30.01 on. A Khylo installed before that is updated once by hand, the same way you installed it:
 
 ```bash
 sudo apt install ./khylo-server_<newversion>_amd64.deb      # Debian/Ubuntu

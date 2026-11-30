@@ -2,6 +2,15 @@
 
 ## November 2026
 
+### Build DEV-V26.11.30.01
+**New**
+- **Server — Linux, Proxmox and Mac servers update themselves.** Like Windows, a new version can now be installed from the Update page with one click, or by Khylo itself at a quiet hour. It checks that the download really comes from Khylo, installs it the way you installed Khylo, and goes back to the version you had if the new one doesn't start. Install this version once the usual way; after that Khylo keeps itself up to date. Docker still updates the Docker way, by pulling the new image.
+- **Web — Keep your admin account separate.** When you set up Khylo, you can now say you won't watch with the admin account. You then make your own account for watching: it gets the family's profiles and your TVs sign in with it, while the admin account only looks after the server and stays out of "Who's watching?". Already set up? Go to Dashboard, User Accounts, Separate my admin account: your account keeps its history, profiles and signed-in TVs, and a new account takes over looking after the server.
+- **Web — Change what a kids profile can watch.** The home's owner now finds Change limits under each kids profile in "Who's watching?", to change its age rating, its libraries and whether it can use Live TV.
+**Fixed**
+- **Server — Watch together no longer waits for a TV that was switched off.** A TV that loses power or Wi-Fi now leaves its watch-together group about a minute and a half later, instead of holding everyone up for about three minutes. One that is back within a few seconds keeps its place.
+- **Server — Apps and tools that read Khylo's API description work again.**
+
 ### Build DEV-V26.11.25.03
 **Fixed**
 - **Server — Uninstalling Khylo on Windows takes seconds.** Choosing to delete your library while uninstalling could keep the uninstaller busy for many minutes on a big library. It now finishes in seconds: your library is moved out of the way at once and its files are cleared in the background, so the disk space comes back over the next few minutes.

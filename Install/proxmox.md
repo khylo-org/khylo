@@ -6,7 +6,7 @@ Proxmox's normal container backups cover it.
 
 <!-- khylo-downloads:proxmox -->
 <p align="center">
-<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.25.03/khylo-proxmox-26.11.25.03.tar.gz"><img alt="Download DEV Proxmox" src="https://img.shields.io/badge/Download%20DEV-Proxmox-d97732?style=for-the-badge"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.30.01/khylo-proxmox-26.11.30.01.tar.gz"><img alt="Download DEV Proxmox" src="https://img.shields.io/badge/Download%20DEV-Proxmox-d97732?style=for-the-badge"></a>
 </p>
 <!-- /khylo-downloads -->
 
@@ -81,7 +81,11 @@ It works for Intel and AMD graphics on the host and needs Proxmox VE 8.1 or newe
 
 ## Updating
 
-Unpack the newer download and run:
+Khylo updates itself inside the container. When a new version is out, the dashboard's **Update** page says so: choose
+**Install**, or let Khylo install updates by itself at a quiet hour. It checks Khylo's signature, installs the new package, and
+goes back to the version it had if the new one doesn't start.
+
+This works from version 26.11.30.01 on. For a container made before that, update once by hand: unpack the newer download and run:
 
 ```bash
 ./khylo-lxc.sh --update 120 --deb khylo-server_<newversion>_amd64.deb

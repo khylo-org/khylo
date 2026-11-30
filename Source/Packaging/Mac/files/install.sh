@@ -73,6 +73,32 @@ chmod 0644 "$PLIST"
 
 launchctl bootstrap system "$PLIST"
 
+# The helper that installs the updates Khylo downloads and checks: runs as root every two minutes and, with nothing
+# waiting, ends at once. What it starts to do an install must outlive it, so its process group is left running.
+UPDATE_LABEL=org.khylo.update
+UPDATE_PLIST=/Library/LaunchDaemons/$UPDATE_LABEL.plist
+cat > "$UPDATE_PLIST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>$UPDATE_LABEL</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>$INSTALL/khylo</string>
+		<string>--apply-update</string>
+		<string>--cachedir</string><string>$DATA/cache</string>
+	</array>
+	<key>StartInterval</key><integer>120</integer>
+	<key>AbandonProcessGroup</key><true/>
+</dict>
+</plist>
+EOF
+chown root:wheel "$UPDATE_PLIST"
+chmod 0644 "$UPDATE_PLIST"
+launchctl bootout "system/$UPDATE_LABEL" >/dev/null 2>&1 || true
+launchctl bootstrap system "$UPDATE_PLIST" || true
+
 echo "Starting Khylo..."
 for _ in $(seq 1 60); do
 	if curl -fsS http://localhost:8096/health >/dev/null 2>&1; then

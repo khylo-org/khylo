@@ -21,7 +21,8 @@ cp -a "$here/root/." /
 if [ -f /etc/khylo/khylo.env.keep ]; then
     mv /etc/khylo/khylo.env.keep /etc/khylo/khylo.env
 fi
-# systemd looks in /etc/systemd/system on every distribution
+# systemd looks in /etc/systemd/system on every distribution (Khylo, and the helper that installs its updates)
 cp /usr/lib/systemd/system/khylo.service /etc/systemd/system/khylo.service 2>/dev/null || true
+cp /usr/lib/systemd/system/khylo-update.service /usr/lib/systemd/system/khylo-update.timer /etc/systemd/system/ 2>/dev/null || true
 
 /usr/lib/khylo/configure.sh
