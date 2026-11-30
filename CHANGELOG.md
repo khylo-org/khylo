@@ -2,6 +2,14 @@
 
 ## November 2026
 
+### Build DEV-V26.11.30.02
+**New**
+- **Web — Forgot your password? No need to touch the server.** Choose Forgot password on the sign-in page and type your name to get a code. Approve it on a device that's still signed in as you, or read it to someone who manages the server, and then choose a new password right there. Resetting it on the server itself is still there as a last resort, and now tells you which folder to look in.
+- **Web — Approve password resets from the dashboard.** People who manage the server see waiting requests under Users and approve one by typing the code the person reads out to them. The code is never shown there, so nobody can approve a request they weren't asked about.
+- **Server — One line installs Khylo on Proxmox.** Paste the line from the Proxmox guide into your host and it downloads the newest Khylo, checks that it really comes from Khylo, and sets up the container. No file to download and copy over first.
+**Fixed**
+- **Server — Setting up Proxmox with graphics sharing works.** Choosing to give the container your graphics device damaged its software sources, so the install stopped partway.
+
 ### Build DEV-V26.11.30.01
 **New**
 - **Server — Linux, Proxmox and Mac servers update themselves.** Like Windows, a new version can now be installed from the Update page with one click, or by Khylo itself at a quiet hour. It checks that the download really comes from Khylo, installs it the way you installed Khylo, and goes back to the version you had if the new one doesn't start. Install this version once the usual way; after that Khylo keeps itself up to date. Docker still updates the Docker way, by pulling the new image.

@@ -6,7 +6,7 @@ Proxmox's normal container backups cover it.
 
 <!-- khylo-downloads:proxmox -->
 <p align="center">
-<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.30.01/khylo-proxmox-26.11.30.01.tar.gz"><img alt="Download DEV Proxmox" src="https://img.shields.io/badge/Download%20DEV-Proxmox-d97732?style=for-the-badge"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.11.30.02/khylo-proxmox-26.11.30.02.tar.gz"><img alt="Download DEV Proxmox" src="https://img.shields.io/badge/Download%20DEV-Proxmox-d97732?style=for-the-badge"></a>
 </p>
 <!-- /khylo-downloads -->
 
@@ -14,31 +14,36 @@ Proxmox's normal container backups cover it.
 
 - A Proxmox VE host (7 or newer) with internet access, and a storage that can hold containers.
 - Root access on the host (the Proxmox web shell, or SSH).
-- The download `khylo-proxmox-<version>.tar.gz`. It contains the script, this guide, and the Khylo packages for both
-  Intel/AMD (`amd64`) and ARM (`arm64`) hosts.
 
 ## Create the container
 
-1. Copy the download to the Proxmox host (for example with `scp`) and unpack it:
+Paste this into the Proxmox host's shell:
 
-   ```bash
-   tar -xzf khylo-proxmox-<version>.tar.gz
-   cd khylo-proxmox-<version>
-   ```
-2. Find your host's type: `dpkg --print-architecture` prints `amd64` or `arm64`.
-3. Run the script with the matching package:
+```bash
+curl -fsSLO https://raw.githubusercontent.com/khylo-org/khylo/main/Source/Packaging/Proxmox/khylo-lxc.sh && bash khylo-lxc.sh
+```
 
-   ```bash
-   ./khylo-lxc.sh --deb khylo-server_<version>_amd64.deb
-   ```
+It downloads the newest Khylo for your host and checks that it really is Khylo's, downloads a Debian 12 template if the
+host doesn't have one, creates the container (2 cores, 2 GB memory, 8 GB disk, DHCP address, starts at boot), installs
+Khylo, and prints the address. Open it and follow the [first-time setup](first-setup.md).
 
-The script downloads a Debian 12 template if the host doesn't have one, creates the container (2 cores, 2 GB memory,
-8 GB disk, DHCP address, starts at boot), installs Khylo, and prints the address. Open it and follow the
-[first-time setup](first-setup.md).
+To change something, add options after it, for example `bash khylo-lxc.sh --cores 4 --memory 4096`.
+
+### Installing from the download instead
+
+The download `khylo-proxmox-<version>.tar.gz` at the top of this page holds the script, this guide and the Khylo
+packages. Copy it to the host, then:
+
+```bash
+tar -xzf khylo-proxmox-<version>.tar.gz
+cd khylo-proxmox-<version>
+./khylo-lxc.sh --deb khylo-server_<version>_amd64.deb      # _arm64.deb on an ARM host
+```
 
 ## Options
 
 ```
+--deb khylo-server_<version>.deb   install this package instead of downloading the newest
 --ctid 120                         container number (default: the next free one)
 --hostname khylo                   container name
 --cores 4 --memory 4096 --disk 16  more room (memory in MB, disk in GB)
@@ -54,7 +59,7 @@ The script downloads a Debian 12 template if the host doesn't have one, creates 
 Example with a fixed address, a media folder and graphics:
 
 ```bash
-./khylo-lxc.sh --deb khylo-server_<version>_amd64.deb --ctid 120 --ip 192.168.1.50/24,192.168.1.1 \
+bash khylo-lxc.sh --ctid 120 --ip 192.168.1.50/24,192.168.1.1 \
   --media /tank/movies:movies --media /tank/shows:shows --gpu
 ```
 
@@ -85,10 +90,10 @@ Khylo updates itself inside the container. When a new version is out, the dashbo
 **Install**, or let Khylo install updates by itself at a quiet hour. It checks Khylo's signature, installs the new package, and
 goes back to the version it had if the new one doesn't start.
 
-This works from version 26.11.30.01 on. For a container made before that, update once by hand: unpack the newer download and run:
+This works from version 26.11.30.01 on. For a container made before that, update once by hand (120 is the container's number):
 
 ```bash
-./khylo-lxc.sh --update 120 --deb khylo-server_<newversion>_amd64.deb
+curl -fsSLO https://raw.githubusercontent.com/khylo-org/khylo/main/Source/Packaging/Proxmox/khylo-lxc.sh && bash khylo-lxc.sh --update 120
 ```
 
 Khylo is replaced in place; your library and settings are untouched.

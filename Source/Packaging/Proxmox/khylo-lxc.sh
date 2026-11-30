@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Creates a Khylo Server container (LXC) on a Proxmox VE host, or updates one.
 #
-# On the Proxmox host (as root), with the Khylo .deb next to this script:
+# On the Proxmox host (as root):
 #
-#   ./khylo-lxc.sh --deb khylo-server_26.10.099_amd64.deb
+#   curl -fsSLO https://raw.githubusercontent.com/khylo-org/khylo/main/Source/Packaging/Proxmox/khylo-lxc.sh && bash khylo-lxc.sh
 #
-# That's all most people need: it downloads Debian, creates the container, installs Khylo, starts it and
-# prints the address to open. Options:
+# That's all most people need: it downloads the newest Khylo (and checks it is really Khylo's), downloads Debian,
+# creates the container, installs Khylo, starts it and prints the address to open. Options:
 #
-#   --deb FILE         the khylo-server .deb to install (required)
+#   --deb FILE         install this khylo-server .deb instead of downloading the newest one
 #   --ctid N           container number (default: the next free one)
 #   --hostname NAME    default: khylo
 #   --cores N          default: 2
@@ -21,7 +21,7 @@
 #   --gpu              give the container the host's graphics device for hardware transcoding
 #   --unprivileged     a locked-down container. Safer, but it cannot connect network shares from inside
 #                      Khylo (use --media with the share mounted on the host instead)
-#   --update CTID      install a newer .deb into an existing container, keeping everything
+#   --update CTID      install the newest Khylo (or --deb FILE) into an existing container, keeping everything
 #
 # Network shares (SMB / NFS) added inside Khylo need a privileged container; that is the default here so they
 # just work. Proxmox is told to allow only cifs and nfs mounts.
@@ -29,6 +29,13 @@ set -euo pipefail
 
 die() { echo "Error: $*" >&2; exit 1; }
 say() { echo "==> $*"; }
+
+releases="https://github.com/khylo-org/khylo/releases"
+# Khylo's public update key, the same one the server checks its own updates with (KhyloUpdateSignature.cs)
+public_key="-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE42TDd4zNbR2Z5mDNzCbW3BnrcMBU
+gFgmRmjL7iB3SE9TySqu/UQtmwbN3w7HDBNjSafEkYqo2zEziih/5YxBDA==
+-----END PUBLIC KEY-----"
 
 command -v pct >/dev/null || die "This must be run on a Proxmox VE host (pct was not found)."
 [ "$(id -u)" = "0" ] || die "Run this as root."
@@ -51,18 +58,66 @@ while [ $# -gt 0 ]; do
 		--gpu) gpu=1; shift ;;
 		--unprivileged) unpriv=1; shift ;;
 		--update) update=$2; shift 2 ;;
-		-h|--help) sed -n '2,32p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+		-h|--help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
 		*) die "Unknown option: $1 (try --help)" ;;
 	esac
 done
 
-[ -n "$deb" ] || die "Give the Khylo package with --deb FILE."
-[ -f "$deb" ] || die "Can't find $deb"
 case "$(dpkg --print-architecture)" in
 	amd64) want=amd64 ;; arm64) want=arm64 ;; *) want="" ;;
 esac
-if [ -n "$want" ] && ! echo "$deb" | grep -q "_${want}\.deb$"; then
-	die "This host is $want but the package name doesn't end in _${want}.deb. Use the matching build."
+
+fetch() {
+	curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' -o "$2" "$1" || die "Couldn't download $1"
+}
+
+# Downloads the newest release's package for this host and sets $deb. Nothing is installed unless the checksum list
+# carries Khylo's signature and the package matches it.
+download_latest() {
+	local page tag version name sum
+	[ -n "$want" ] || die "Khylo has packages for amd64 and arm64 hosts only."
+	command -v curl >/dev/null || die "curl is needed to download Khylo (apt install curl)."
+	command -v openssl >/dev/null || die "openssl is needed to check the download (apt install openssl)."
+
+	say "Looking for the newest Khylo"
+	page=$(curl -fsSL --retry 3 --proto '=https' --proto-redir '=https' -o /dev/null -w '%{url_effective}' "$releases/latest") ||
+		die "Couldn't reach $releases"
+	tag=${page##*/}
+	echo "$tag" | grep -qE '^(DEV-)?V[0-9]+(\.[0-9]+)+$' || die "Couldn't work out the newest version from $page"
+	version=${tag#DEV-}
+	version=${version#V}
+	name="khylo-server_${version}_${want}.deb"
+
+	download_dir=$(mktemp -d)
+	trap 'rm -rf "$download_dir"' EXIT
+	say "Downloading Khylo $tag ($want)"
+	fetch "$releases/download/$tag/SHA256SUMS.txt" "$download_dir/SHA256SUMS.txt"
+	fetch "$releases/download/$tag/SHA256SUMS.txt.sig" "$download_dir/SHA256SUMS.txt.sig"
+	printf '%s\n' "$public_key" >"$download_dir/khylo.pub"
+	openssl dgst -sha256 -verify "$download_dir/khylo.pub" -signature "$download_dir/SHA256SUMS.txt.sig" \
+		"$download_dir/SHA256SUMS.txt" >/dev/null 2>&1 ||
+		die "The release's checksum list isn't signed by Khylo, so nothing was installed."
+
+	# The name carries the version, so an older signed list can't be passed off as this release
+	sum=$(awk -v n="$name" '$2 == n { print $1 }' "$download_dir/SHA256SUMS.txt")
+	[ -n "$sum" ] || die "Release $tag has no $name."
+	fetch "$releases/download/$tag/$name" "$download_dir/$name"
+	echo "$sum  $download_dir/$name" | sha256sum -c --status - ||
+		die "$name doesn't match its checksum, so nothing was installed. Try again."
+	say "Checked: it is Khylo's own package"
+	deb="$download_dir/$name"
+}
+
+if [ -n "$deb" ]; then
+	[ -f "$deb" ] || die "Can't find $deb"
+	if [ -n "$want" ] && ! echo "$deb" | grep -q "_${want}\.deb$"; then
+		die "This host is $want but the package name doesn't end in _${want}.deb. Use the matching build."
+	fi
+else
+	if [ -n "$update" ]; then
+		pct status "$update" >/dev/null 2>&1 || die "Container $update doesn't exist."
+	fi
+	download_latest
 fi
 
 install_deb() {
@@ -172,7 +227,7 @@ wait_for_network "$ctid"
 if [ "$gpu" = "1" ]; then
 	# Intel's video driver is in Debian's non-free section
 	pct exec "$ctid" -- bash -c 'export DEBIAN_FRONTEND=noninteractive
-sed -i -E "s/^(deb .* main)( contrib)?$/ contrib non-free non-free-firmware/" /etc/apt/sources.list 2>/dev/null
+sed -i -E "s/^(deb .* main)( contrib)?$/\1 contrib non-free non-free-firmware/" /etc/apt/sources.list 2>/dev/null
 apt-get update -qq
 apt-get install -y -qq mesa-va-drivers intel-media-va-driver-non-free vainfo || apt-get install -y -qq mesa-va-drivers' || true
 fi
@@ -191,4 +246,4 @@ else
 	echo "  This container is unprivileged, so Khylo can't connect network shares itself."
 	echo "  Mount the share on the Proxmox host and pass it in with --media."
 fi
-echo "  Update later with:  $0 --update $ctid --deb <new package>"
+echo "  Khylo updates itself from here on (Dashboard > Update). By hand:  bash $0 --update $ctid"

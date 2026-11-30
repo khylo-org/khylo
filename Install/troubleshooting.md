@@ -92,9 +92,16 @@ audio, which needs the video converter to be working (see [hardware transcoding]
 
 ## I forgot my password
 
-- Another administrator can reset it in the dashboard under **Users**.
-- If you are the only administrator and can't sign in, restore a backup made before the password was changed (see
-  [backup, restore and update](backup-restore-update.md)). Keep a second administrator account for this reason.
+On the sign-in page choose **Forgot password**, type your user name, and you get a code. Then any one of these:
+
+- **Approve it yourself** on a device that's still signed in as you: on the TV **Settings, Approve a code**; on an iPhone or
+  iPad **Account, Add a Device**; in a web browser **Settings, Add a device**. Type the code, then choose a new password on
+  the sign-in page.
+- **Ask someone who manages the server.** They see your request in the dashboard under **Users**, type the code you read out
+  to them and choose **Approve**. This works for administrators too, so a second administrator can let the first one back in.
+- **Nobody can approve it?** On the same page choose **Reset it on the server itself** (from your home network). Khylo writes
+  a file with a one-time PIN into its data folder on the server: Windows `C:\ProgramData\Khylo\data`, Linux and Proxmox
+  `/var/lib/khylo`, Mac `~/Library/Application Support/Khylo/data`. Type the PIN on the next page, then choose a new password.
 
 ## Khylo is slow right after an update or a restore
 
