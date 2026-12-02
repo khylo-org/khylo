@@ -373,6 +373,9 @@ Section "Khylo Server" SecMain
   WriteINIStr "$SMPROGRAMS\Khylo\Open Khylo.url" "InternetShortcut" "IconFile" "$INSTDIR\khylo.ico"
   WriteINIStr "$SMPROGRAMS\Khylo\Open Khylo.url" "InternetShortcut" "IconIndex" "0"
   CreateShortcut "$SMPROGRAMS\Khylo\Uninstall Khylo.lnk" "$INSTDIR\Uninstall.exe"
+  ; "Reset it on the server itself" writes a one-time PIN into the data folder, which only administrators may open (even an
+  ; administrator's File Explorer can't). This shows it, asking Windows for an administrator first.
+  CreateShortcut "$SMPROGRAMS\Khylo\Show password reset PIN.lnk" "$INSTDIR\khylo.exe" '--show-reset-pin --datadir "$APPDATA\Khylo\data"' "$INSTDIR\khylo.ico"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKLM "Software\Khylo" "InstallDir" "$INSTDIR"
@@ -576,6 +579,7 @@ Section "Uninstall"
 
   Delete "$SMPROGRAMS\Khylo\Open Khylo.url"
   Delete "$SMPROGRAMS\Khylo\Uninstall Khylo.lnk"
+  Delete "$SMPROGRAMS\Khylo\Show password reset PIN.lnk"
   RMDir "$SMPROGRAMS\Khylo"
 
   DeleteRegKey HKLM "${UNINSTALL_KEY}"

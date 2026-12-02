@@ -99,9 +99,19 @@ On the sign-in page choose **Forgot password**, type your user name, and you get
   the sign-in page.
 - **Ask someone who manages the server.** They see your request in the dashboard under **Users**, type the code you read out
   to them and choose **Approve**. This works for administrators too, so a second administrator can let the first one back in.
-- **Nobody can approve it?** On the same page choose **Reset it on the server itself** (from your home network). Khylo writes
-  a file with a one-time PIN into its data folder on the server: Windows `C:\ProgramData\Khylo\data`, Linux and Proxmox
-  `/var/lib/khylo`, Mac `~/Library/Application Support/Khylo/data`. Type the PIN on the next page, then choose a new password.
+- **Nobody can approve it?** On the same page choose **Reset it on the server itself** (from your home network). Khylo makes
+  a one-time PIN on the server that lasts 30 minutes. Its data folder is open only to administrators, so read the PIN this way,
+  at the server:
+
+  | Install | How to see the PIN |
+  | --- | --- |
+  | Windows | Start menu, **Khylo**, **Show password reset PIN**, then choose **Yes** when Windows asks |
+  | Linux | `sudo sh -c 'cat /var/lib/khylo/passwordreset*.json'` |
+  | Proxmox | on the host: `pct exec <container id> -- sh -c 'cat /var/lib/khylo/passwordreset*.json'` |
+  | Docker | `docker exec khylo sh -c 'cat /config/passwordreset*.json'` |
+  | Mac | Finder, **Go**, **Go to Folder**, `~/Library/Application Support/Khylo/data`, then open the `passwordreset` file |
+
+  Type the PIN on the next page (capitals or not, with or without the dashes), then choose a new password.
 
 ## Khylo is slow right after an update or a restore
 

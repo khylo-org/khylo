@@ -1,5 +1,13 @@
 # What's New in Khylo
 
+## December 2026
+
+### Build DEV-V26.12.02.01
+**Fixed**
+- **Web — Going back in setup keeps everything you did.** Pressing Previous during first-time setup made it look as if your choices were gone, even though they were saved. Every step now shows what's already set up: your Live TV playlist and guide (with Remove and Add another), your account, remote access, playback, an import that's running, and the TVs you signed in. Next on your account no longer fails, and coming back from the last page opens the step you left.
+- **Server — Resetting a password on the server itself works on Windows.** The one-time PIN sat in a folder only administrators can open, so following the steps led to "Windows can't find" that folder. The Start menu now has Khylo, Show password reset PIN: it asks Windows for an administrator and shows the PIN. The PIN also works however you type it, in small letters, without the dashes or with spaces.
+- **Web — Clear steps for the server PIN.** The reset box no longer shows a long file name that ran off its edge. It gives one way that works for each kind of server: Windows, Linux, Proxmox, Docker and Mac.
+
 ## November 2026
 
 ### Build DEV-V26.11.30.02
