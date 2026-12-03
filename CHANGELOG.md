@@ -2,6 +2,10 @@
 
 ## December 2026
 
+### Build DEV-V26.12.02.02
+**Fixed**
+- **Server — Updating from the Update page on Windows works again.** After a few days, Windows servers greyed out Update now and said Windows wanted your permission, because Khylo's own cache cleanup removed a folder the updater looked for. Khylo installs updates through its update helper, which checks every update again before installing it, and that now works however long the server has been running. If your server shows the message, install this build once with the installer from the release page; updates install from the Update page after that.
+
 ### Build DEV-V26.12.02.01
 **Fixed**
 - **Web — Going back in setup keeps everything you did.** Pressing Previous during first-time setup made it look as if your choices were gone, even though they were saved. Every step now shows what's already set up: your Live TV playlist and guide (with Remove and Add another), your account, remote access, playback, an import that's running, and the TVs you signed in. Next on your account no longer fails, and coming back from the last page opens the step you left.
