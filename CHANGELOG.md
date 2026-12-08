@@ -2,6 +2,20 @@
 
 ## December 2026
 
+### Build DEV-V26.12.07.01
+**New**
+- **Server — Real DVD menus.** Khylo now plays the menu that's on the DVD itself: the moving background, the music, the buttons, scene selection, sound and subtitle choices, and the extras. It works with disc images (ISO files) and DVD folders that aren't copy-protected, and nothing has to be converted.
+- **Web — The disc's own menu.** Open a DVD, choose **Disc menu**, and you get the menu the disc was made with, full screen. Use the arrow keys and Enter, or the mouse. What you pick there carries over: a scene starts at that scene, and the sound and subtitles you choose are the ones you get.
+- **Web — Back to the disc menu when the film ends.** When a DVD's film or extra finishes, you're back at the disc's menu, as on a DVD player.
+**Fixed**
+- **Server — Jumping around in a DVD is quick now.** Picking a scene, skipping ahead or resuming in a DVD could take from half a minute to two minutes, because Khylo read the film from the start to get there. Now it starts within seconds, wherever you jump to.
+- **Server — DVD scenes start in the right place.** Khylo measured DVDs slightly short, so scenes late in a film started up to five seconds early. Your DVDs are measured again the next time the library is scanned.
+- **Server — DVD subtitles have the right language and colours.** On some discs the subtitle tracks were listed in the wrong order, so picking one language could give you another.
+- **Web — DVD extras play again.** Playing an extra from a DVD stopped with an error.
+- **Web — DVD menu pictures are back.** The scene pictures in the disc menu had stopped loading.
+- **Web — No more warning before every disc.** An old message about protected discs came up before a disc played. It's gone.
+- **Server — Blu-ray images in a DVDs folder.** A Blu-ray image kept in a folder with "DVD" in its name was taken for a DVD. Khylo now looks at what's on the disc.
+
 ### Build DEV-V26.12.02.02
 **Fixed**
 - **Server — Updating from the Update page on Windows works again.** After a few days, Windows servers greyed out Update now and said Windows wanted your permission, because Khylo's own cache cleanup removed a folder the updater looked for. Khylo installs updates through its update helper, which checks every update again before installing it, and that now works however long the server has been running. If your server shows the message, install this build once with the installer from the release page; updates install from the Update page after that.

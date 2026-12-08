@@ -20,8 +20,9 @@ This page describes how signing in works on every Khylo app.
 | iPhone and iPad | Password; Scan to Sign In (on the sign-in screen, after the server is chosen); signed in by another Khylo app on the same device | Add a Device (approves a Quick Connect code); Sign In Another Device (shows a QR code) |
 | Android phone | Password; Scan to Sign In (on the sign-in screen, after the server is chosen) | Add a Device (approves a Quick Connect code); Sign In Another Device (shows a QR code) |
 | Android TV | Password; Quick Connect (shows a code) | Sign in another device (shows a QR code); Approve a code (Settings: types a Quick Connect or password-reset code) |
-| Roku | Password; Quick Connect (shows a code) | Sign in another device (shows a QR code; profile circle, then Sign in another device) |
+| Roku | Password; Quick Connect (shows a code) | Sign in another device (shows a QR code); Approve a code (Settings: types a Quick Connect or password-reset code) |
 | Web | Password; the `#/signin?code=` link from a scanned QR | Quick Connect page (types a code); Sign in another device (shows a QR code) |
+| Windows | Password; Quick Connect (the sign-in screen also shows a code and QR code, for approving from your phone instead of typing a password) | Sign in another device (shows a QR code); Approve a code (Settings: types a Quick Connect or password-reset code) |
 
 The iPhone and the Android phone don't show their own Quick Connect code. Scan to Sign In does that job.
 
@@ -29,7 +30,7 @@ The iPhone and the Android phone don't show their own Quick Connect code. Scan t
 
 Three ways, tried in this order. The sign-in page's **Forgot password** starts with the first and offers the last.
 
-1. **Approve it from a device you're still signed in on.** On the sign-in page, type your user name: it shows a six-character code (letters and digits, like a Quick Connect code). On any device signed in as **you** (your TV, your phone, another browser), type that code where you approve a Quick Connect code: the web app's Quick Connect page, the iPhone's or Android phone's **Add a Device**, or Android TV's **Settings, Approve a code**. The sign-in page then asks for a new password and signs you in.
+1. **Approve it from a device you're still signed in on.** On the sign-in page, type your user name: it shows a six-character code (letters and digits, like a Quick Connect code). On any device signed in as **you** (your TV, your phone, another browser), type that code where you approve a Quick Connect code: the web app's Quick Connect page, the iPhone's or Android phone's **Add a Device**, or Android TV's, the Roku's or the Windows app's **Settings, Approve a code**. The sign-in page then asks for a new password and signs you in.
 2. **An administrator approves it.** The same request shows in the dashboard under **Users** (and in Khylo Manager) with the person's name, the time and the device it came from, but **never the code**: the person tells the administrator the code, and the administrator types it in and chooses **Approve** (or **Deny**). This works for any account, the administrator's own included, so a second administrator can let the first one back in.
 3. **Last resort, on the server itself.** If nobody can approve: from the home network only, the server writes a file named `passwordreset<…>.json` into Khylo's data folder (Windows `C:\ProgramData\Khylo\data`, Linux and Proxmox `/var/lib/khylo`, Mac `~/Library/Application Support/Khylo/data`). It holds a one-time PIN that lasts 30 minutes. That folder is open only to administrators (root on Linux), so the page says how to read it on each kind of server: on Windows, the Start menu's **Khylo, Show password reset PIN** (it asks Windows for an administrator, then shows the PIN); on Linux, Proxmox and Docker, one command run as root; on a Mac, the folder in Finder. Typing the PIN on the next screen (capitals or not, with or without the dashes) resets the password to that PIN, and the page goes straight on to choosing a new password. From outside the home network this way says to try again at home.
 
@@ -38,7 +39,7 @@ Rules for the first two:
 - The approver always **types** the code; it is never shown to them. Someone who only knows a user name can start a request, but can't get it approved without that person or an administrator reading out the code. The page says: give this code only to the person helping you.
 - A signed-in device approves resets only for **its own** account. Only an administrator, in the dashboard (or Khylo Manager), approves someone else's.
 - An unknown name, a disabled account, or an account with remote access turned off asking from outside the home gets a code that looks the same but can never be approved, so the page never tells anyone whether a name exists.
-- Approving from the iPhone's or Android phone's **Add a Device** (which uses `QuickConnect/Authorize`) follows the server's Quick Connect setting. The web app, Android TV and the dashboard use the reset's own endpoints and always work.
+- Approving from the iPhone's or Android phone's **Add a Device** (which uses `QuickConnect/Authorize`) follows the server's Quick Connect setting. The web app, Android TV, the Roku, the Windows app and the dashboard use the reset's own endpoints and always work.
 - The new password must meet the password rules. Devices already signed in stay signed in (one of them may have approved the reset). The activity log records who approved it and from where.
 - Too many requests from one address, or too many wrong codes typed by one person, pause further tries for a few minutes, like signing in.
 - Server API: `/Khylo/PasswordReset` (request, status, Approve, Complete; administrators: Requests and Deny). The file PIN is the original `/Users/ForgotPassword` and `/Users/ForgotPassword/Pin`.
@@ -48,4 +49,4 @@ Rules for the first two:
 - Every request to the server, including before sign-in, sends the normal `Authorization: MediaBrowser Client=…, Device=…, DeviceId=…, Version=…` header. Without it the server turns down Quick Connect and Scan to Sign In.
 - Use plain messages for failures: the code ran out, the code is from a different server, too many tries, Quick Connect is turned off, the server can't be reached.
 - Use only real addresses, menu names and codes. No placeholders.
-- **Android TV opens on "Who's watching?"** every time it starts, so a shared TV never opens straight into someone else's profile. Choosing a saved profile there signs in at once. Someone who prefers it can choose **Settings, Auto sign-in, Most recently used** to open straight into the last profile.
+- **Android TV, Roku and the Windows app open on "Who's watching?"** every time they start, so a shared TV or family PC never opens straight into someone else's profile. Choosing a saved profile there signs in at once. Switching to another home profile from inside the app goes straight to that profile.
