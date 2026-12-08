@@ -2,6 +2,11 @@
 
 ## December 2026
 
+### Build DEV-V26.12.08.01
+**Fixed**
+- **Server — More kinds of certificate work.** If you give Khylo your own certificate for secure connections, it can now be a .pem, .crt or .cer file as well as a .pfx, including one you made yourself. Before, Khylo let you pick those files but then left secure connections off.
+- **Server — Libraries added by a short folder name now fill up.** On Windows, a folder can also go by a short name with a ~ in it (like C:\Users\FIRSTL~1\Videos). A library added that way stayed empty, without any error. Khylo now finds everything in it, and libraries already added that way fill in at the next scan.
+
 ### Build DEV-V26.12.07.01
 **New**
 - **Server — Real DVD menus.** Khylo now plays the menu that's on the DVD itself: the moving background, the music, the buttons, scene selection, sound and subtitle choices, and the extras. It works with disc images (ISO files) and DVD folders that aren't copy-protected, and nothing has to be converted.

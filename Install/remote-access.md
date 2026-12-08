@@ -3,6 +3,9 @@
 By default Khylo is reachable on your home network only. To watch away from home you make it reachable from the internet,
 safely. Read this whole page before opening anything.
 
+Khylo never requires HTTPS: plain HTTP works everywhere, and so does any certificate, including one you made yourself. Away from
+home, HTTPS is still the better choice, because without it your password can be read along the way.
+
 ## The safe way: a reverse proxy with HTTPS
 
 A **reverse proxy** sits in front of Khylo, owns your web address, and handles HTTPS (encryption). Khylo stays on your home
