@@ -50,3 +50,4 @@ Rules for the first two:
 - Use plain messages for failures: the code ran out, the code is from a different server, too many tries, Quick Connect is turned off, the server can't be reached.
 - Use only real addresses, menu names and codes. No placeholders.
 - **Android TV, Roku and the Windows app open on "Who's watching?"** every time they start, so a shared TV or family PC never opens straight into someone else's profile. Choosing a saved profile there signs in at once. Switching to another home profile from inside the app goes straight to that profile.
+- **The Windows app comes installed or portable** (the owner, 2026-12-08). The installed app remembers the server and the sign-in. The portable copy (a `portable.txt` file beside its exe) keeps nothing on the PC: it asks for the server every time it starts, signs out of the server when it closes, and deletes its settings, pictures and logs.

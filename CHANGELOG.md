@@ -2,6 +2,12 @@
 
 ## December 2026
 
+### Build DEV-V26.12.08.02
+**New**
+- **Web — Join a channel that's on.** If every stream is busy, you no longer just get an error, and nobody gets cut off. Khylo shows what's already on, and one click puts you on that channel.
+**Improved**
+- **Web — Simultaneous streams counts channels.** In the dashboard, under Live TV, set **Simultaneous streams** on your tuner to the number your TV service allows. It now counts channels, not people.
+
 ### Build DEV-V26.12.08.01
 **Fixed**
 - **Server — More kinds of certificate work.** If you give Khylo your own certificate for secure connections, it can now be a .pem, .crt or .cer file as well as a .pfx, including one you made yourself. Before, Khylo let you pick those files but then left secure connections off.

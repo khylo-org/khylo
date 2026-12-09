@@ -31,6 +31,12 @@
 <h3 align="center"><a href="https://github.com/khylo-org/khylo/blob/main/CHANGELOG.md">What's new</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/issues">Report a problem</a></h3>
 <!-- /khylo-downloads -->
 
+## One Stream, Every Screen
+
+**Your TV service's limit counts channels, not people.** Khylo brings each live channel in once and shares it with everyone
+watching, so eight TVs on the same game use one stream. All your streams busy? Khylo shows what's already on, and you can
+join it. Nobody gets cut off, and there's nothing extra to install.
+
 ## Get started in three steps
 
 1. **Install the server** on a computer that stays on: use a download above and its [install guide](Install/README.md).
