@@ -16,7 +16,7 @@ Khylo starts by itself; open `http://<this machine>:8096`. Data is in `/var/lib/
 
 - `build.sh`, `Dockerfile`, `Dockerfile.dockerignore`: build the packages (Intel/AMD and ARM) with Docker.
 - `files/`: the service file, settings file, installer and package scripts that go into the packages.
-- `builds/`: where the packages land (never committed).
+- `Builds/Dev/Server/Linux/` (in the main folder): where the packages land (never committed).
 
 ## Building
 

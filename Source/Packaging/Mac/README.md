@@ -15,7 +15,7 @@ Give `/usr/local/khylo/khylo` Full Disk Access if your media is on an external d
 
 - `build.sh`, `Dockerfile`: build the downloads (Apple silicon and Intel) with Docker, on any computer.
 - `files/`: the installer, uninstaller and readme that go into the download.
-- `builds/`: where the downloads land (never committed).
+- `Builds/Dev/Server/Mac/` (in the main folder): where the downloads land (never committed).
 
 ## Building
 

@@ -6,7 +6,7 @@
 #   ghcr.io/khylo-org/khylo-server:dev         the newest development build
 #   ghcr.io/khylo-org/khylo-server:latest      the newest build (while there is no stable release yet)
 #
-# It pushes exactly the images saved in Source/Packaging/Docker/builds/*.tar (the same files people can download from the release),
+# It pushes exactly the images saved in Builds/Dev/Server/Docker/*.tar (the same files people can download from the release),
 # so the registry and the release always match. Built on this PC, never on GitHub's computers. Source/Packaging/publish-release.sh
 # runs it on every publish.
 #
@@ -23,7 +23,7 @@ build=${1:?Say which build to publish, for example DEV-V26.11.10.01}
 version=${build#DEV-V}
 image=ghcr.io/khylo-org/khylo-server
 account=khylo-org
-out=Source/Packaging/Docker/builds
+out=Builds/Dev/Server/Docker
 source_repo=https://github.com/khylo-org/khylo-server
 
 for arch in amd64 arm64; do

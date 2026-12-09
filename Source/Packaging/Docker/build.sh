@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the Khylo Server Docker image for Intel/AMD (amd64) and ARM (arm64), and saves each as a file you can load
 # on any machine with Docker:
-#   Source/Packaging/Docker/builds/khylo-server-docker-<version>-<arch>.tar     (docker load -i <file>)
+#   Builds/Dev/Server/Docker/khylo-server-docker-<version>-<arch>.tar     (docker load -i <file>)
 # Loading a file gives khylo/server:<version> and khylo/server:latest for that CPU type.
 #
 #   Source/Packaging/Docker/build.sh                       build number from the top of CHANGELOG.md
@@ -13,7 +13,7 @@ cd "$(dirname "$0")/../../.."
 build=${1:-$(grep -m1 -oE 'DEV-V[0-9]{2}\.[0-9]{2}\.[0-9]{2}\.[0-9]{2}' CHANGELOG.md)}
 version=${build#DEV-V}
 archs=${2:-"amd64 arm64"}
-out=Source/Packaging/Docker/builds
+out=Builds/Dev/Server/Docker
 mkdir -p "$out"
 
 for arch in $archs; do

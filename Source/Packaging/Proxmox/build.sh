@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
 # Builds the Khylo Proxmox download: the container script, its guide, and the Khylo packages it installs, in one
-# file:   Source/Packaging/Proxmox/builds/khylo-proxmox-<version>.tar.gz
+# file:   Builds/Dev/Server/Proxmox/khylo-proxmox-<version>.tar.gz
 #
-#   Source/Packaging/Proxmox/build.sh                  uses the packages in Source/Packaging/Linux/builds (build them first)
+#   Source/Packaging/Proxmox/build.sh                  uses the packages in Builds/Dev/Server/Linux (build them first)
 #   Source/Packaging/Proxmox/build.sh DEV-V26.11.02.01   a specific build number
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 
 build=${1:-$(grep -m1 -oE 'DEV-V[0-9]{2}\.[0-9]{2}\.[0-9]{2}\.[0-9]{2}' CHANGELOG.md)}
 version=${build#DEV-V}
-debs=(Source/Packaging/Linux/builds/khylo-server_"${version}"_*.deb)
+debs=(Builds/Dev/Server/Linux/khylo-server_"${version}"_*.deb)
 if [ ! -f "${debs[0]}" ]; then
-	echo "No Khylo packages for $build in Source/Packaging/Linux/builds. Run Source/Packaging/Linux/build.sh $build first." >&2
+	echo "No Khylo packages for $build in Builds/Dev/Server/Linux. Run Source/Packaging/Linux/build.sh $build first." >&2
 	exit 1
 fi
 
 name="khylo-proxmox-${version}"
-out=Source/Packaging/Proxmox/builds
+out=Builds/Dev/Server/Proxmox
 tmp=$(mktemp -d)
 mkdir -p "$out" "$tmp/$name"
 cp Source/Packaging/Proxmox/khylo-lxc.sh Source/Packaging/Proxmox/README.md "$tmp/$name/"

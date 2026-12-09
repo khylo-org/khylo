@@ -14,5 +14,5 @@ It downloads the newest Khylo (checking its signature), creates a Debian contain
 ## In this folder
 
 - `khylo-lxc.sh`: the script.
-- `build.sh`: bundles the script, this guide and the Linux packages into `builds/khylo-proxmox-<version>.tar.gz` (run
+- `build.sh`: bundles the script, this guide and the Linux packages into `Builds/Dev/Server/Proxmox/khylo-proxmox-<version>.tar.gz` (run
   `Source/Packaging/Linux/build.sh` first).

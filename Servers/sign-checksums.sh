@@ -11,7 +11,7 @@
 # Source/Packaging/publish-release.sh runs this for every release.
 set -euo pipefail
 
-sums=${1:?Say which checksum list to sign, for example Source/Packaging/SHA256SUMS.txt}
+sums=${1:?Say which checksum list to sign, for example Builds/Dev/Server/SHA256SUMS.txt}
 [ -f "$sums" ] || { echo "No checksum list at $sums"; exit 1; }
 here=$(cd "$(dirname "$0")" && pwd)
 

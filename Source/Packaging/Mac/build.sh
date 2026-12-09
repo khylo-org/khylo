@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the Khylo Server download for macOS, for Apple silicon (arm64) and Intel (x64):
-#   Source/Packaging/Mac/builds/khylo-server-<version>-macos-<arch>.tar.gz
+#   Builds/Dev/Server/Mac/khylo-server-<version>-macos-<arch>.tar.gz
 #
 #   Source/Packaging/Mac/build.sh                       build number from the top of CHANGELOG.md
 #   Source/Packaging/Mac/build.sh DEV-V26.11.02.01        a specific build number
@@ -12,7 +12,7 @@ cd "$(dirname "$0")/../../.."
 
 build=${1:-$(grep -m1 -oE 'DEV-V[0-9]{2}\.[0-9]{2}\.[0-9]{2}\.[0-9]{2}' CHANGELOG.md)}
 archs=${2:-"arm64 x64"}
-out=Source/Packaging/Mac/builds
+out=Builds/Dev/Server/Mac
 mkdir -p "$out"
 
 for arch in $archs; do

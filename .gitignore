@@ -1,6 +1,5 @@
 # Built downloads and local data
-Source/Packaging/*/builds/
-Source/Packaging/SHA256SUMS.txt
+/Builds/
 Source/Packaging/Windows/khylo_server/
 Source/Packaging/Docker/test-media/
 

@@ -4,6 +4,7 @@
 
 ### Build DEV-V26.12.08.02
 **New**
+- **All apps — One Stream, Every Screen.** Most TV services only allow a stream or two at a time. Khylo now brings each live channel in once and shares it with everyone watching it, so the whole house can have the game on and it counts as one stream. Family watching from another home on your server share it too. With two streams you can have two different channels on, each on as many screens as your server and internet can handle. It's built into Khylo, with nothing extra to install.
 - **Web — Join a channel that's on.** If every stream is busy, you no longer just get an error, and nobody gets cut off. Khylo shows what's already on, and one click puts you on that channel.
 **Improved**
 - **Web — Simultaneous streams counts channels.** In the dashboard, under Live TV, set **Simultaneous streams** on your tuner to the number your TV service allows. It now counts channels, not people.

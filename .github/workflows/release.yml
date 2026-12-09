@@ -45,10 +45,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "${BUILD}" >/dev/null 2>&1; then
-            gh release upload "${BUILD}" --clobber Source/Packaging/*/builds/* Source/Packaging/SHA256SUMS.txt
+            gh release upload "${BUILD}" --clobber Builds/Dev/Server/*/* Builds/Dev/Server/SHA256SUMS.txt
           else
             gh release create "${BUILD}" \
               --title "Khylo Server ${BUILD}" \
               --notes "Downloads for every system. Install guides: https://github.com/${GITHUB_REPOSITORY}/tree/main/Install" \
-              Source/Packaging/*/builds/* Source/Packaging/SHA256SUMS.txt
+              Builds/Dev/Server/*/* Builds/Dev/Server/SHA256SUMS.txt
           fi

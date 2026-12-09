@@ -4,7 +4,7 @@ This folder holds the recipes that turn the source code (`../Server` and `../Web
 [Releases page](https://github.com/khylo-org/khylo/releases/latest). Nothing here is something you install: if you just want to run Khylo, use the
 downloads and the [install guides](../../Install/README.md).
 
-| Folder | Builds | Output (in that folder's `builds/`, ignored by git) |
+| Folder | Builds | Output (in `Builds/Dev/Server/`, ignored by git) |
 | --- | --- | --- |
 | [`Docker/`](Docker/README.md) | The Docker image, for Intel/AMD and ARM | `khylo-server-docker-<version>-<arch>.tar` |
 | [`Linux/`](Linux/README.md) | The Debian package and the generic Linux package | `khylo-server_<version>_<arch>.deb`, `khylo-server-<version>-linux-<arch>.tar.gz` |

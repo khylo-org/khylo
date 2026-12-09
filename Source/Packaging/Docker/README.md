@@ -19,7 +19,7 @@ Then open `http://<this machine>:8096` and follow the [first-time setup](../../.
 - `docker-compose.yml`: the compose file (edit the media volume lines). It gives the container no extra privileges.
 - `docker-compose.shares.yml`: add this file only if you want Khylo to connect network shares (SMB/NFS); it grants the permissions that needs.
 - `Dockerfile`, `Dockerfile.dockerignore`, `entrypoint.sh`: how the image is built and started.
-- `build.sh`: builds the image for `amd64` and `arm64` and saves each as a `.tar` in `builds/` (never committed).
+- `build.sh`: builds the image for `amd64` and `arm64` and saves each as a `.tar` in `Builds/Dev/Server/Docker/` (never committed).
 - `push-images.sh`: publishes those images to GitHub (`ghcr.io/khylo-org/khylo-server`) as one multi-arch image. `Source/Packaging/publish-release.sh` runs it.
 - `../Shared/khylo-mount`: the small helper that connects SMB and NFS shares.
 

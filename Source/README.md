@@ -30,7 +30,7 @@ Source/Packaging/build-all.sh DEV-V26.11.02.01     # every download
 Source/Packaging/Linux/build.sh                    # or just one system (Docker, Linux, Mac, Proxmox, Windows)
 ```
 
-The results are written to `Source/Packaging/<system>/builds/`, which git ignores. `Source/Packaging/checksums.sh` writes
+The results are written to `Builds/Dev/Server/<system>/`, which git ignores. `Source/Packaging/checksums.sh` writes
 their SHA-256 checksums.
 
 ## Source and compiled, side by side

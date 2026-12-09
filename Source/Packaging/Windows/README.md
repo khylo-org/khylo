@@ -13,7 +13,7 @@ it, and follow the setup. Windows may warn that it doesn't know the publisher (t
   so you do not need Windows to build it.
 - `files/khylo-setup.nsi`: the installer's recipe. `files/khylo.ico`: its icon.
 - `files/Start-Khylo.bat`, `files/README.txt`: what goes in the portable zip.
-- `builds/`: where the downloads land (never committed).
+- `Builds/Dev/Server/Windows/` (in the main folder): where the downloads land (never committed).
 - `start-server.sh`, `khylo_server/`: running the server from source on a developer PC (data never committed).
 
 ## Building
@@ -23,7 +23,7 @@ Source/Packaging/Windows/build.sh                      # both CPU types, build n
 Source/Packaging/Windows/build.sh DEV-V26.11.02.01 x64
 ```
 
-Output in `builds/`: `khylo-server-<version>-windows-<cpu>-setup.exe` (the installer) and
+Output in `Builds/Dev/Server/Windows/`: `khylo-server-<version>-windows-<cpu>-setup.exe` (the installer) and
 `khylo-server-<version>-windows-<cpu>-portable.zip` (unzip and run, nothing installed).
 
 ## Running from source (developers)
