@@ -2,6 +2,11 @@
 
 ## December 2026
 
+### Build DEV-V26.12.09.02
+**Fixed**
+- **Server — Kids profiles can't let devices in.** Approving a sign-in code, signing in another device and approving a password reset no longer work from a kids profile, which gets a plain "ask a grown-up" instead. Everyone else in your home can still add their own phone or TV.
+- **Web — Kids can't add devices, and only you sign out.** Kids profiles no longer see Add a device or Sign in another device. Sign out and Switch server only show for the head of the household. Switching profile still works for everyone.
+
 ### Build DEV-V26.12.08.02
 **New**
 - **All apps — One Stream, Every Screen.** Most TV services only allow a stream or two at a time. Khylo now brings each live channel in once and shares it with everyone watching it, so the whole house can have the game on and it counts as one stream. Family watching from another home on your server share it too. With two streams you can have two different channels on, each on as many screens as your server and internet can handle. It's built into Khylo, with nothing extra to install.

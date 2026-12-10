@@ -26,6 +26,14 @@ This page describes how signing in works on every Khylo app.
 
 The iPhone and the Android phone don't show their own Quick Connect code. Scan to Sign In does that job.
 
+### Kids profiles don't let devices in; only the head of the household signs out
+
+The owner's rule (2026-12-09):
+- **Kids profiles** can't use the right-hand column above (Add a Device, Approve a code, the Quick Connect page, Sign in another device). Every grown-up in the home can, so they can add their own phone or TV.
+- **Only the head of the household** (the person whose home it is: the first account in the home that isn't the separate admin account) can **sign a device out** of the account, **change server** or **update an app**. Every app hides those for everyone else. Switching profile stays for everyone. Someone the server is shared with outside the home is the head of their own.
+- The server enforces the first part, not just the apps: `QuickConnect/Authorize`, `Khylo/SignInCodes` (making a code) and `Khylo/PasswordReset/Approve` answer **403** "Kids profiles can't add devices or approve codes. Ask a grown-up." for a kids profile.
+- Apps learn both from `GET /Khylo/HomeProfiles`: `CanAddDevices` and `IsHeadOfHousehold`. An older server doesn't send them; then an app leaves out only kids profiles (an account with a rating limit).
+
 ## Forgot password
 
 Three ways, tried in this order. The sign-in page's **Forgot password** starts with the first and offers the last.
