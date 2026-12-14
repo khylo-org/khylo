@@ -27,6 +27,12 @@ Every button below is the newest <b>dev</b> build for that system.</p>
 <a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.12.09.02/khylo-tv.apk"><img alt="Download DEV Android TV" src="https://img.shields.io/badge/Download%20DEV-Android%20TV-d97732?style=for-the-badge"></a>
 </p>
 
+<p align="center">The Khylo app for your Windows PC (a developer build). It needs a Khylo Server to connect to, and updates itself:</p>
+
+<p align="center">
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.12.09.02/khylo-desktop-26.12.09.02-windows-x64-setup.exe"><img alt="Download DEV Windows app" src="https://img.shields.io/badge/Download%20DEV-Windows%20app-d97732?style=for-the-badge"></a>
+</p>
+
 <p align="center">Install guides: <a href="https://github.com/khylo-org/khylo/blob/main/Install/windows.md">Windows</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/mac.md">Mac</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/linux.md">Linux</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/proxmox.md">Proxmox</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/docker.md">Docker</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/android-tv.md">Android TV</a> · <a href="https://github.com/khylo-org/khylo/releases/tag/DEV-V26.12.09.02">All files</a></p>
 <!-- /khylo-downloads -->
 
