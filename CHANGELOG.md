@@ -6,6 +6,7 @@
 **Fixed**
 - **Server — Kids profiles can't let devices in.** Approving a sign-in code, signing in another device and approving a password reset no longer work from a kids profile, which gets a plain "ask a grown-up" instead. Everyone else in your home can still add their own phone or TV.
 - **Web — Kids can't add devices, and only you sign out.** Kids profiles no longer see Add a device or Sign in another device. Sign out and Switch server only show for the head of the household. Switching profile still works for everyone.
+- **Web — New libraries and new media show up on their own.** Add, remove or rename a library and the library list, Home and the library you have open change within a minute or two, without reloading the page. New movies, shows and episodes appear as they arrive, and a page you leave open in the background catches up the moment you come back to it.
 
 ### Build DEV-V26.12.08.02
 **New**
