@@ -20,7 +20,7 @@
 
 <h2 align="center">Install guides</h2>
 
-<h3 align="center"><a href="https://github.com/khylo-org/khylo/blob/main/Install/windows.md">Windows</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/mac.md">Mac</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/linux.md">Linux</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/proxmox.md">Proxmox</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/docker.md">Docker</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/android-tv.md">Android TV</a></h3>
+<h3 align="center"><a href="https://github.com/khylo-org/khylo/blob/main/Install/windows.md">Windows</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/mac.md">Mac</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/linux.md">Linux</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/proxmox.md">Proxmox</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/docker.md">Docker</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/android-tv.md">Android TV</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/windows-app.md">Windows app</a></h3>
 
 <h2 align="center">Code</h2>
 

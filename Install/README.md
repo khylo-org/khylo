@@ -18,7 +18,7 @@ This guide covers every way to run it.
 
 <h2 align="center">Install guides</h2>
 
-<h3 align="center"><a href="https://github.com/khylo-org/khylo/blob/main/Install/windows.md">Windows</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/mac.md">Mac</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/linux.md">Linux</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/proxmox.md">Proxmox</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/docker.md">Docker</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/android-tv.md">Android TV</a></h3>
+<h3 align="center"><a href="https://github.com/khylo-org/khylo/blob/main/Install/windows.md">Windows</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/mac.md">Mac</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/linux.md">Linux</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/proxmox.md">Proxmox</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/docker.md">Docker</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/android-tv.md">Android TV</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo/blob/main/Install/windows-app.md">Windows app</a></h3>
 
 <h2 align="center">Code</h2>
 
@@ -40,6 +40,7 @@ This guide covers every way to run it.
 | A Proxmox VE host | One script that makes a container | [Proxmox](proxmox.md) |
 | A NAS (Synology, Unraid, TrueNAS, QNAP), or any machine with Docker | The Docker image | [Docker](docker.md) |
 | A TV or streaming box with Android TV or Google TV | The Khylo app (it connects to a server you installed above) | [Android TV](android-tv.md) |
+| A Windows PC you want to watch on | The Khylo app for Windows (it connects to a server you installed above) | [Windows app](windows-app.md) |
 
 Not sure? On a computer that is on all the time, use the native download for its system (Windows, Mac or Linux). On a
 NAS, use Docker. On a Proxmox box, use the Proxmox script.
@@ -76,6 +77,7 @@ the web port later in the dashboard under **Networking**.
 ## More guides
 
 - [Android TV app](android-tv.md): install the Khylo app on your Android TV or Google TV.
+- [Windows app](windows-app.md): install the Khylo app on your Windows PC and find your way around it.
 - [First-time setup](first-setup.md): the setup steps, how to organize your media, and connecting apps.
 - [Moving your watch history](import-watch-history.md): bring everyone's history across from Plex or another server.
 - [Network drives](network-drives.md): SMB and NFS shares on every system.

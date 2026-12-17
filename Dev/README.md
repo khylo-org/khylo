@@ -31,9 +31,10 @@ Every button below is the newest <b>dev</b> build for that system.</p>
 
 <p align="center">
 <a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.12.16.01/khylo-desktop-26.12.16.01-windows-x64-setup.exe"><img alt="Download DEV Windows app" src="https://img.shields.io/badge/Download%20DEV-Windows%20app-d97732?style=for-the-badge"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/DEV-V26.12.16.01/khylo-desktop-26.12.16.01-windows-x64-portable.zip"><img alt="Download DEV Windows app (portable)" src="https://img.shields.io/badge/Download%20DEV-Windows%20app%20(portable)-d97732?style=flat"></a>
 </p>
 
-<p align="center">Install guides: <a href="https://github.com/khylo-org/khylo/blob/main/Install/windows.md">Windows</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/mac.md">Mac</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/linux.md">Linux</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/proxmox.md">Proxmox</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/docker.md">Docker</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/android-tv.md">Android TV</a> · <a href="https://github.com/khylo-org/khylo/releases/tag/DEV-V26.12.16.01">All files</a></p>
+<p align="center">Install guides: <a href="https://github.com/khylo-org/khylo/blob/main/Install/windows.md">Windows</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/mac.md">Mac</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/linux.md">Linux</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/proxmox.md">Proxmox</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/docker.md">Docker</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/android-tv.md">Android TV</a> · <a href="https://github.com/khylo-org/khylo/blob/main/Install/windows-app.md">Windows app</a> · <a href="https://github.com/khylo-org/khylo/releases/tag/DEV-V26.12.16.01">All files</a></p>
 <!-- /khylo-downloads -->
 
 <p align="center">Want the finished version? <a href="https://github.com/khylo-org/khylo/tree/main/Stable">Stable downloads</a></p>
