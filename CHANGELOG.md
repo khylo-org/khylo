@@ -2,7 +2,28 @@
 
 ## December 2026
 
+### Build DEV-V26.12.16.01
+**New**
+- **Web — A whole new look.** Khylo in the browser now looks and works like the Windows app, on every page. Your libraries, Khylo TV, Live TV and your own lists live in a sidebar you can fold down to icons, and search is one window you open from anywhere with Ctrl K. Home and title pages open on big artwork, libraries are a clean wall of posters, and the white button is always the main thing to do. Orange only marks where you are, what's on and how far you've watched. It works on phones too, with the sidebar sliding in from the side.
+- **Web — Point at a title to preview it.** Rest the mouse on a poster and it grows to show the picture, the details and Play. Right-click one for everything else you can do with it.
+- **Web — Khylo TV and Live TV.** Both guides share one calm design: what you point at shows at the top with its picture in full, the time line stays in view, and you can jump earlier, back to now, or later. Live TV remembers your place in the guide, and if it can't load it says so and offers to try again.
+**Fixed**
+- **Web — First-time setup never gets stuck.** Setting up a new server could stop at "Set up Remote Access" with a spinner that never went away. If your server doesn't answer, or something goes wrong, every setup page now stops waiting, says what happened in plain words, and gives you a Try again button.
+- **Server — Setup carries on through small hiccups.** If another program, such as a virus scanner, is holding a settings file for a moment, Khylo tries again instead of failing. Opening setup in two windows at once no longer causes an error.
+- **Web — Folders with a comma in their name.** Adding a library during setup now works when a folder's name has a comma in it.
+- **Web — Smoother video.** The part of the player that unpacks video was meant to run in the background, but it failed to start and the page did that work itself. It now runs in the background as intended, and the player is a smaller download.
+- **Web — Sign out on the Profile page.** The Profile page still had a Sign out button that every profile could use, kids included. Now only the head of the household can sign out, everywhere.
+- **Web — The right icon on notifications.** Notifications your browser shows for Khylo now carry Khylo's own icon.
+- **Server — No update prompt for another app's release.** Your server checks Khylo's release page for a newer version. It used to take the newest release of anything, so when only one app got a new version (the Windows app, say), your server would have offered an update it could not install. Now it only offers a release that has the download for your server in it, and says nothing when there isn't one. Each app can now get its own new version without bothering the others.
+**Improved**
+- **Web — Settings in one place.** Every settings page has the list of sections on the left and one clear card per setting on the right, in plainer words. Your account, your server, Switch profile and Sign out are on the first page.
+- **Web — Signing in, first-time setup and Who's watching.** They share one centred sheet over a quiet background. A wrong password is explained right on the page, and you sign in the same ways as before.
+- **Web — A slimmer video player.** A thin line shows where you are and grows when you point at it, with small round buttons under it. Skip intro is a see-through button over the picture, and Next episode is a white one.
+- **Web — Friends, Activity and Shared with me are gone from the sidebar.** They only ever opened an empty "page not found".
+
 ### Build DEV-V26.12.09.02
+**New**
+- **Web — Music.** Music in the browser now looks and works like the Windows app. Your app sidebar stays where it is, and Music opens on Listen Now: a greeting, quick tiles for what you played lately, a featured artist, and rows of your playlists, what was just added, artists to explore and albums to discover. Tabs across the top take you to Artists, Albums, Songs, Genres (with Decades) and Playlists. Album, artist and playlist pages have a big cover, a bold title, a header washed in the cover's colours and a large round Play button, and the page's name stays in the top bar as you scroll. A player floats at the bottom while music plays, with a seek line, volume, lyrics and the queue, and opens into a full-window Now Playing with Up next, Lyrics (they follow the song when the file has times) and Related. Right-click anything musical to play it next, add it to the queue or a playlist, start a radio, or jump to its album or artist. Search finds artists and playlists too, new music shows up on these pages by itself, and opening Multi View or a disc's menu stops the music first.
 **Fixed**
 - **Server — Kids profiles can't let devices in.** Approving a sign-in code, signing in another device and approving a password reset no longer work from a kids profile, which gets a plain "ask a grown-up" instead. Everyone else in your home can still add their own phone or TV.
 - **Web — Kids can't add devices, and only you sign out.** Kids profiles no longer see Add a device or Sign in another device. Sign out and Switch server only show for the head of the household. Switching profile still works for everyone.
