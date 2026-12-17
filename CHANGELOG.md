@@ -15,9 +15,15 @@
 - **Web — Sign out on the Profile page.** The Profile page still had a Sign out button that every profile could use, kids included. Now only the head of the household can sign out, everywhere.
 - **Web — The right icon on notifications.** Notifications your browser shows for Khylo now carry Khylo's own icon.
 - **Server — No update prompt for another app's release.** Your server checks Khylo's release page for a newer version. It used to take the newest release of anything, so when only one app got a new version (the Windows app, say), your server would have offered an update it could not install. Now it only offers a release that has the download for your server in it, and says nothing when there isn't one. Each app can now get its own new version without bothering the others.
+- **Server — Channel numbers that make sense.** Some TV services don't number their channels, and Khylo showed the service's own long code instead ("339245" before the name). Now a channel only has a number when it's a real one, and channels without one come after the numbered ones, by name. Channels you already have are corrected the next time your server refreshes the guide, which it does once a day. Refresh guide on the server's Live TV page does it right away.
+- **Web — Pictures are no longer cut off.** When a movie's picture is a wide scene instead of a poster, or the other way around, the card now shows all of it.
+- **Web — A show opens on the right season.** A show's page now opens on the season of the episode Play starts, or on the first season when there is nothing to carry on with.
+- **Web — Clearer music pages.** An EP is no longer called a Single, the Plays column only shows once something has been played, an artist's Popular list puts the real songs before instrumentals and live versions, and the menu in Now Playing no longer offers to play the song that is already on.
 **Improved**
 - **Web — Settings in one place.** Every settings page has the list of sections on the left and one clear card per setting on the right, in plainer words. Your account, your server, Switch profile and Sign out are on the first page.
 - **Web — Signing in, first-time setup and Who's watching.** They share one centred sheet over a quiet background. A wrong password is explained right on the page, and you sign in the same ways as before.
+- **Web — Search puts the closest match first.** Artists, albums and songs each have their own group, and the group with the name you typed comes first, so an artist is no longer buried under an album.
+- **Web — Video controls you can always see.** The shade behind the player's buttons is darker, so they stay readable over a bright picture.
 - **Web — A slimmer video player.** A thin line shows where you are and grows when you point at it, with small round buttons under it. Skip intro is a see-through button over the picture, and Next episode is a white one.
 - **Web — Friends, Activity and Shared with me are gone from the sidebar.** They only ever opened an empty "page not found".
 
