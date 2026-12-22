@@ -24,7 +24,7 @@
 
 <h2 align="center">Code</h2>
 
-<h3 align="center"><a href="https://github.com/khylo-org/khylo-server">Server</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo-web">Web app</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo-androidtv">Android TV app</a></h3>
+<h3 align="center"><a href="https://github.com/khylo-org/khylo-server">Server</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo-web">Web app</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo-androidtv">Android TV app</a> &nbsp;·&nbsp; <a href="https://github.com/khylo-org/khylo-desktop">Windows app</a></h3>
 
 <h2 align="center">More</h2>
 
@@ -60,6 +60,7 @@ join it. Nobody gets cut off, and there's nothing extra to install.
 | [khylo-server](https://github.com/khylo-org/khylo-server) | The server's code (C#, .NET) | Developers |
 | [khylo-web](https://github.com/khylo-org/khylo-web) | The web app and dashboard's code (TypeScript, React) | Developers |
 | [khylo-androidtv](https://github.com/khylo-org/khylo-androidtv) | The Android TV app's code (Kotlin) | Developers |
+| [khylo-desktop](https://github.com/khylo-org/khylo-desktop) | The Windows app's code (C++, QML) | Developers |
 
 Just want to use Khylo? You only need this page. The other repositories are the source code, for people who want to read,
 change or build it. The recipes that turn the code into the downloads are in [`Source/Packaging`](Source/README.md).

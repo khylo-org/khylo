@@ -10,6 +10,7 @@ The code is in separate repositories, one per app:
 | [khylo-server](https://github.com/khylo-org/khylo-server) | The Khylo Server itself (C#, .NET 10). `dotnet build`, `dotnet test`. |
 | [khylo-web](https://github.com/khylo-org/khylo-web) | The web app and the server dashboard (TypeScript, React). It is built into every server download. `npm ci`, `npm start`. |
 | [khylo-androidtv](https://github.com/khylo-org/khylo-androidtv) | The Android TV app (Kotlin). `./gradlew assembleDebug`. |
+| [khylo-desktop](https://github.com/khylo-org/khylo-desktop) | The Windows app (C++, QML, Qt 6). `dev\windows\setup.bat`, then `dev\windows\build.bat`. |
 
 This repository holds the recipes that turn the server and web app into the downloads:
 

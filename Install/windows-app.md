@@ -202,3 +202,5 @@ While watching, see the table under [Watching](#watching).
   service works on the server.
 - **Uninstall:** **Settings, Apps, Khylo, Uninstall** in Windows (the portable copy has nothing to uninstall: delete its folder).
 - More help: [troubleshooting](troubleshooting.md).
+
+The code for this app is in the [khylo-desktop](https://github.com/khylo-org/khylo-desktop) repository.
