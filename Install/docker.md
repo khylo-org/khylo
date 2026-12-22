@@ -94,7 +94,6 @@ folders, choose the paths *inside* the container (for example `/media/movies`).
 docker run -d --name khylo --restart unless-stopped \
   -p 8096:8096 -p 7360:7360/udp \
   -e TZ=America/Chicago \
-\
   -v /path/to/khylo-config:/config \
   -v /path/to/khylo-cache:/cache \
   -v /path/to/movies:/media/movies:ro \

@@ -72,7 +72,7 @@ the web port later in the dashboard under **Networking**.
 
 1. Open `http://<the server's address>:8096` in a browser. On the server itself that is `http://localhost:8096`.
 2. Follow the [first-time setup](first-setup.md): create your account, add your media, and choose your options.
-3. Connect your apps (TV, phone, tablet). They find the server by themselves on your home network, or you type its address.
+3. Connect your apps (TV, phone, tablet). They find the server by themselves on your home network, or you type its address. See [signing in](sign-in.md).
 
 ## More guides
 

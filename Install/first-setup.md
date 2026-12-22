@@ -14,8 +14,8 @@ step can be skipped and done later from the dashboard.
 3. **Playback.** Khylo checks what your computer has for converting video (see [hardware transcoding](hardware-transcoding.md))
    and asks how you'll watch away from home.
 4. **Your household.** Add profiles for the people at home. Each person gets their own watch history and an optional PIN, and
-   switches without signing in again. Kids profiles can be limited to ratings and libraries you choose; only an administrator
-   can change those limits.
+   switches without signing in again. Kids profiles can be limited to ratings and libraries you choose, and a kids
+   profile can't change its own limits.
 5. **Moving from Plex or another server?** Bring everyone's watch history, favorites and music plays across. Connect to the old
    server, choose who goes where, preview, then import. (Skip this on a fresh start.) Step by step, with pictures: [moving your watch history](import-watch-history.md).
 6. **Khylo TV.** Always-on TV channels built from your own library. Turn on the channels you like.
@@ -57,7 +57,7 @@ One kind of media per library works best. A single library can have several fold
 
 ### Naming and folders
 
-Khylo reads names and folders to recognise titles. The usual layout works well:
+Khylo reads names and folders to recognize titles. The usual layout works well:
 
 ```
 Movies/

@@ -19,7 +19,7 @@ shares.
 ## Backing up
 
 **From the dashboard:** open **Backups** and create a backup. Khylo saves it as a file in its `backups` folder (Windows:
-`C:\ProgramData\Khylo\dataackups`; Mac: `~/Library/Application Support/Khylo/data/backups`; Linux: `/var/lib/khylo/backups`;
+`C:\ProgramData\Khylo\data\backups`; Mac: `~/Library/Application Support/Khylo/data/backups`; Linux: `/var/lib/khylo/backups`;
 Docker: `backups` inside your `/config` mount). Copy that file to a safe place. This is the easiest way and needs no stopping.
 
 **By copying the folder:** stop Khylo first so the database isn't being written, then copy the data folder, then start Khylo.
@@ -58,6 +58,11 @@ Moving between installs of the same kind with the same media paths (for example,
 ## Updating
 
 Updating never touches your data folder.
+
+**Windows, Mac, Linux and Proxmox update themselves.** Open **Updates** in the dashboard and install the new version, or let Khylo
+install updates by itself at a quiet hour. Docker is updated where Docker runs (see the table).
+
+To update by hand instead, or if your Khylo is from before December 2026:
 
 | Install | How |
 | --- | --- |

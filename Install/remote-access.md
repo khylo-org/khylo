@@ -86,7 +86,7 @@ Expose only the proxy's HTTPS port (443). Do not forward port 8096 or 7360 strai
 - Keep Khylo [updated](backup-restore-update.md).
 - Give each person their own account; use **Home profiles** only for people who share a home.
 - Consider limiting remote streaming quality in the dashboard under **Playback > Streaming** if your upload speed is low.
-- Check **Activity** and **Devices** in the dashboard now and then for sign-ins you don't recognise.
+- Check **Activity** and **Devices** in the dashboard now and then for sign-ins you don't recognize.
 - A device that hasn't been used for 90 days is signed out by the server; signing in again makes a new sign-in.
 - Some pages, pictures and subtitles are asked for with the sign-in key in the web address (for example `ApiKey=...`),
   because a browser can't send a header for them. Proxies write addresses to their logs, so turn off or hide the query

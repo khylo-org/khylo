@@ -59,9 +59,9 @@ different network segment (VLAN) or guest Wi-Fi for the TV, a firewall blocking 
 - **Khylo can't read the folder.** Linux: the `khylo` user needs permission (see the [Linux guide](linux.md)). Mac: give
   `/usr/local/khylo/khylo` **Full Disk Access** (see the [Mac guide](mac.md)). Windows: the account Khylo runs as must be able
   to read the folder. If the folder picker shows a full folder as one Khylo isn't allowed to open, click **Give Khylo access
-  to this folder** there; for network shares use `-RunAsUser` (see the [Windows guide](windows.md)). Docker: the path you chose must
+  to this folder** there; for a network share, choose **Network share** in the folder picker and enter its login (see [network drives](network-drives.md)). Docker: the path you chose must
   be the one *inside* the container (for example `/media/movies`).
-- **The names aren't recognised.** Use the usual layout (see [first-time setup](first-setup.md)). Put movies in their own folders
+- **The names aren't recognized.** Use the usual layout (see [first-time setup](first-setup.md)). Put movies in their own folders
   with the year, and shows in `Show/Season 01/`.
 - **It hasn't finished scanning.** A first scan of a big library takes time. Look at **Dashboard > Scheduled tasks** for the
   library scan, or press **Scan all libraries**.
@@ -74,7 +74,7 @@ different network segment (VLAN) or guest Wi-Fi for the TV, a firewall blocking 
 ## Network drive problems
 
 See [network drives](network-drives.md). The common ones: the message "Khylo needs permission to connect network shares" (a
-Docker or Proxmox setting), a wrong address or login, and shares that need your Windows login (install with `-RunAsUser`).
+Docker or Proxmox setting), a wrong address or login, and on Windows, shares that still need a login (choose **Connect with a login** in the dashboard).
 
 ## Playback stutters, or "the server is too slow"
 

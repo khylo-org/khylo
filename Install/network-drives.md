@@ -43,7 +43,7 @@ You can disconnect a share from the same place; nothing on the share is changed.
 ## Windows
 
 Windows reads network shares natively, but there is one catch: Windows only passes your saved logins and mapped drive letters to
-programs that run **as you**. Khylo's default install runs as the system account, so it can't use them.
+programs that run **as you**. Khylo normally runs in the background under its own limited account, so it can't use them.
 
 Khylo handles this for you. When a library's network folder can't be reached, the dashboard says so and offers
 **Connect with a login**. Enter the user name and password that can read the share (for example `\\nas\Media`), and Khylo

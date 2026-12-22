@@ -24,7 +24,7 @@ Intel/AMD is most PCs. Arm is for Surface Pro X and Snapdragon laptops. Not sure
 3. **Windows may say "Windows protected your PC."** Khylo's installer isn't signed yet (signing costs money, and Khylo is
    free), so Windows doesn't know it. Click **More info**, then **Run anyway**. You can check the download against
    `SHA256SUMS.txt` on the same page first if you like.
-4. Click **Yes** when Windows asks to allow changes, then follow the setup: accept the licence, choose a folder (the
+4. Click **Yes** when Windows asks to allow changes, then follow the setup: accept the license, choose a folder (the
    default is fine), and choose how Khylo runs (see below).
 5. When it finishes, leave **Open Khylo in my web browser** ticked and click **Finish**. Follow the
    [first-time setup](first-setup.md). From other devices use `http://<this PC's address>:8096`.
@@ -47,7 +47,7 @@ The first start can take a minute or two while Khylo prepares its database.
   mode (restarting Khylo works).
 - **As the system, with full access (how earlier versions ran).** Khylo starts before anyone logs in and can open any
   folder. Windows keeps drive letters private to each login, so the system can't use your `X:` directly. Instead, the folder
-  picker lists the drives mapped on this PC under their letters (for example `X: \\bb02.\dfs01`). Click one: if Khylo can open
+  picker lists the drives mapped on this PC under their letters (for example `X: \\nas\Movies`). Click one: if Khylo can open
   it, it opens; if not, it asks for your login for that share once, remembers it, and keeps it connected.
 - **As me, while I'm logged in.** Khylo runs in your own desktop session, so your mapped drive letters work directly, but it
   only runs while you're logged in.

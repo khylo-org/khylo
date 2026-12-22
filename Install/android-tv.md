@@ -54,7 +54,7 @@ adb install khylo-tv.apk
 
 1. Open **Khylo**. It looks for Khylo Servers on your home network by itself. Pick yours, or choose to type its address
    (`http://<the server's address>:8096`).
-2. Sign in with your **username and password**, or with **Quick Connect**: the TV shows a six-digit code and a QR code,
+2. Sign in with your **username and password**, or with **Quick Connect**: the TV shows a six-character code and a QR code,
    and you approve it from a device that is already signed in to Khylo (the web app's Quick Connect page, or the
    iPhone app's **Add a Device**). No typing a password with a remote.
 3. Pick your profile and enjoy. Khylo opens on **Who's watching?** every time, so a TV that several people share never opens
