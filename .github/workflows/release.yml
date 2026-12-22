@@ -1,0 +1,54 @@
+name: Release
+
+# Khylo's downloads are normally built on a computer with Docker and uploaded to the release by hand
+# (see Source/Packaging/README.md). This workflow is the same build on GitHub's computers, for when that is wanted:
+# it never runs by itself. From the Actions tab choose "Run workflow" and type the build number.
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: 'Build number to build and publish, for example V26.12.17 (its tag must already exist)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  servers:
+    runs-on: ubuntu-latest
+    env:
+      BUILD: ${{ github.event.inputs.build || github.ref_name }}
+    steps:
+      # Ten Docker images are built; the runner needs room for them
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          docker image prune -af
+          df -h /
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.build || github.ref }}
+          submodules: recursive
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build every server download
+        run: Source/Packaging/build-all.sh "${BUILD}"
+
+      - name: Checksums
+        run: Source/Packaging/checksums.sh
+
+      # Creates the release, or adds to / replaces the files on one that already exists
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${BUILD}" >/dev/null 2>&1; then
+            gh release upload "${BUILD}" --clobber Builds/Dev/Server/*/* Builds/Dev/Server/SHA256SUMS.txt
+          else
+            gh release create "${BUILD}" \
+              --title "Khylo Server ${BUILD}" \
+              --notes "Downloads for every system. Install guides: https://github.com/${GITHUB_REPOSITORY}/tree/main/Install" \
+              Builds/Dev/Server/*/* Builds/Dev/Server/SHA256SUMS.txt
+          fi

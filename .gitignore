@@ -1,0 +1,10 @@
+# Built downloads and local data
+/Builds/
+Source/Packaging/Windows/khylo_server/
+Source/Packaging/Docker/test-media/
+
+# Editors and systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

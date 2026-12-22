@@ -1,0 +1,14 @@
+[Unit]
+Description=Khylo Server update helper (installs an update Khylo has downloaded and checked)
+Documentation=https://github.com/khylo-org/khylo
+After=network-online.target
+
+[Service]
+# Runs as root every two minutes (khylo-update.timer). With no update waiting it ends at once. When Khylo has staged one, it
+# checks Khylo's signature and the checksum again on its own copies, installs only a newer build, and hands the install to a
+# separate unit that backs up the current version and puts it back if the new one doesn't start.
+Type=oneshot
+Environment=KHYLO_CACHE_DIR=/var/cache/khylo
+EnvironmentFile=-/etc/khylo/khylo.env
+ExecStart=/opt/khylo/khylo --apply-update --cachedir ${KHYLO_CACHE_DIR}
+TimeoutStartSec=120
