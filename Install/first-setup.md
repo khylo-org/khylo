@@ -40,8 +40,8 @@ In setup, or later in the dashboard under **Libraries**, add a library for each 
 | TV Shows | Series, with episodes |
 | Music | Albums and songs |
 | Audiobooks | Audiobook folders or files |
-| Books | EPUB, PDF, MOBI/AZW and similar |
-| Comics | CBZ, CBR, CB7, CBT and PDF comics |
+| Books | EPUB, PDF, MOBI/AZW and similar. They show in the phone and tablet apps |
+| Comics | CBZ, CBR, CB7, CBT and PDF comics. They show in the phone and tablet apps |
 | Podcasts | Podcast episodes |
 | Photos | Pictures, with albums |
 | DVDs | DVD discs as `.iso` files or `VIDEO_TS` folders, with a disc menu |

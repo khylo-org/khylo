@@ -83,7 +83,7 @@ RUN set -e; \
       "Recommends: libjemalloc2, mesa-va-drivers" \
       "Section: video" \
       "Priority: optional" \
-      "Homepage: https://github.com/khylo-org/khylo" \
+      "Homepage: https://khylo.org" \
       "Description: Khylo Server ${KHYLO_BUILD}, your own media server" \
       " Movies, shows, music, books, Khylo TV and Live TV from your own library," \
       " with the web app and hardware transcoding built in." \

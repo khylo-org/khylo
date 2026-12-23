@@ -1,18 +1,18 @@
 # Khylo for Android TV and Google TV
 
-The Khylo app for your TV: a big-screen interface for movies, shows, Live TV, Khylo TV, music, audiobooks and books,
+The Khylo app for your TV: a big-screen interface for movies, shows, Live TV, Khylo TV, music and audiobooks,
 made for a remote control.
 
 It needs a **Khylo Server** to connect to. If you haven't set one up yet, start with the [install guides](README.md).
 
 <!-- khylo-downloads:tv -->
 <p align="center">
-<a href="https://github.com/khylo-org/khylo/releases/download/V26.12.17/khylo-tv.apk"><img alt="Download DEV Android TV" src="https://img.shields.io/badge/Download%20DEV-Android%20TV-d97732?style=for-the-badge"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/V26.12.18/khylo-tv.apk"><img alt="Download DEV Android TV" src="https://img.shields.io/badge/Download%20DEV-Android%20TV-d97732?style=for-the-badge"></a>
 </p>
 
 <p align="center">Needs a Khylo Server to connect to. <a href="https://github.com/khylo-org/khylo/blob/main/Install/android-tv.md">How to install it on your TV</a></p>
 
-<p align="center">To type on the TV: <code>github.com/khylo-org/khylo/releases/download/V26.12.17/khylo-tv.apk</code></p>
+<p align="center">To type on the TV: <code>github.com/khylo-org/khylo/releases/download/V26.12.18/khylo-tv.apk</code></p>
 <!-- /khylo-downloads -->
 
 ## What you need

@@ -2,6 +2,14 @@
 
 ## December 2026
 
+### Build V26.12.18
+**Fixed**
+- **Desktop — Closing Multi View no longer closes Khylo.** The Windows app could shut down a moment after you closed Multi View. It now goes back to Live TV, as it should.
+- **Desktop — Closing Khylo really closes it.** On some PCs the Windows app kept running in the background after you closed its window, and slowed the PC down.
+- Minor bug fixes.
+**Improved**
+- **Web — Books and comics are for phones and tablets.** They no longer show in the browser: read them in the Khylo app on your phone or tablet. Audiobooks stay in the browser.
+
 ### Build V26.12.17
 **Fixed**
 - **Server — Live TV no longer fills your disk.** While a channel played, the server kept every second of it, so a channel left on for a day could fill the drive. It now keeps about the last 45 minutes of each channel being watched and clears the rest as it goes. That is also as far back as you can pause or rewind live TV.

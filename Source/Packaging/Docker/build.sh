@@ -16,6 +16,8 @@ version=${build#V}
 archs=${2:-"amd64 arm64"}
 out=Builds/Dev/Server/Docker
 mkdir -p "$out"
+# Docker writes the address and commit of the private working repository into every image unless told not to
+export BUILDX_GIT_INFO=false
 
 for arch in $archs; do
 	echo "== Building $build for $arch"

@@ -1,6 +1,6 @@
 [Unit]
 Description=Khylo Server
-Documentation=https://github.com/khylo-org/khylo
+Documentation=https://khylo.org/guides
 After=network-online.target remote-fs.target
 Wants=network-online.target
 
