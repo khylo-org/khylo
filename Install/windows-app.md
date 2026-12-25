@@ -9,8 +9,8 @@ Khylo for Windows is a **developer build**: it works and it updates itself, but 
 
 <!-- khylo-downloads:desktop -->
 <p align="center">
-<a href="https://github.com/khylo-org/khylo/releases/download/V26.12.18/khylo-desktop-26.12.18-windows-x64-setup.exe"><img alt="Download DEV Windows app" src="https://img.shields.io/badge/Download%20DEV-Windows%20app-d97732?style=for-the-badge"></a>
-<a href="https://github.com/khylo-org/khylo/releases/download/V26.12.18/khylo-desktop-26.12.18-windows-x64-portable.zip"><img alt="Download DEV Windows app (portable)" src="https://img.shields.io/badge/Download%20DEV-Windows%20app%20(portable)-d97732?style=flat"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/V26.12.19/khylo-desktop-26.12.19-windows-x64-setup.exe"><img alt="Download DEV Windows app" src="https://img.shields.io/badge/Download%20DEV-Windows%20app-d97732?style=for-the-badge"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/V26.12.19/khylo-desktop-26.12.19-windows-x64-portable.zip"><img alt="Download DEV Windows app (portable)" src="https://img.shields.io/badge/Download%20DEV-Windows%20app%20(portable)-d97732?style=flat"></a>
 </p>
 
 <p align="center">Needs a Khylo Server to connect to. Windows may say it doesn't know the publisher (the installer isn't signed): click <b>More info</b>, then <b>Run anyway</b>.<br>The portable copy keeps nothing on the PC: unzip it anywhere and open it.</p>

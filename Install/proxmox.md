@@ -6,7 +6,7 @@ Proxmox's normal container backups cover it.
 
 <!-- khylo-downloads:proxmox -->
 <p align="center">
-<a href="https://github.com/khylo-org/khylo/releases/download/V26.12.18/khylo-proxmox-26.12.18.tar.gz"><img alt="Download DEV Proxmox" src="https://img.shields.io/badge/Download%20DEV-Proxmox-d97732?style=for-the-badge"></a>
+<a href="https://github.com/khylo-org/khylo/releases/download/V26.12.19/khylo-proxmox-26.12.19.tar.gz"><img alt="Download DEV Proxmox" src="https://img.shields.io/badge/Download%20DEV-Proxmox-d97732?style=for-the-badge"></a>
 </p>
 <!-- /khylo-downloads -->
 

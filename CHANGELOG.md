@@ -2,6 +2,11 @@
 
 ## December 2026
 
+### Build V26.12.19
+**Fixed**
+- **All apps — The admin account can always sign out.** A TV or browser signed in with your server's admin account had no Sign out button, so there was no way to switch it back to your own account. The admin account now always has Sign out and Change server, also in the TV apps you already have, as soon as your server is updated.
+- Minor bug fixes.
+
 ### Build V26.12.18
 **Fixed**
 - **Desktop — Closing Multi View no longer closes Khylo.** The Windows app could shut down a moment after you closed Multi View. It now goes back to Live TV, as it should.

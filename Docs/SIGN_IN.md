@@ -28,13 +28,14 @@ This page describes how signing in works on every Khylo app.
 
 The iPhone and the Android phone don't show their own Quick Connect code. Scan to Sign In does that job.
 
-### Kids profiles don't let devices in; only the head of the household signs out
+### Kids profiles don't let devices in; only the head of the household and the admin account sign out
 
-The owner's rule (2026-12-09):
+The owner's rule (2026-12-09, widened 2026-12-24):
 - **Kids profiles** can't use the right-hand column above (Add a Device, Approve a code, the Quick Connect page, Sign in another device). Every grown-up in the home can, so they can add their own phone or TV.
 - **Only the head of the household** (the person whose home it is: the first account in the home that isn't the separate admin account) can **sign a device out** of the account, **change server** or **update an app**. Every app hides those for everyone else. Switching profile stays for everyone. Someone the server is shared with outside the home is the head of their own.
+- **The admin account can always sign out and change server, on every device** (the owner, 2026-12-24: "the admin account can sign out of any device"). That goes for every administrator, the separate admin account that only manages the server included. It isn't one of the people at home, and a TV or browser signed in as it (for example a TV whose code was approved from a browser signed in as the admin) must never be left without a way out.
 - The server enforces the first part, not just the apps: `QuickConnect/Authorize`, `Khylo/SignInCodes` (making a code) and `Khylo/PasswordReset/Approve` answer **403** "Kids profiles can't add devices or approve codes. Ask a grown-up." for a kids profile.
-- Apps learn both from `GET /Khylo/HomeProfiles`: `CanAddDevices` and `IsHeadOfHousehold`. An older server doesn't send them; then an app leaves out only kids profiles (an account with a rating limit).
+- Apps learn both from `GET /Khylo/HomeProfiles`: `CanAddDevices` and `IsHeadOfHousehold`. `IsHeadOfHousehold` is true for the head of the household and for every administrator. An older server doesn't send them; then an app leaves out only kids profiles (an account with a rating limit). Every app also lets an administrator sign out by itself, from the account's own `IsAdministrator`, whatever the server answers.
 
 ## Forgot password
 
