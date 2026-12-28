@@ -2,6 +2,11 @@
 
 ## December 2026
 
+### Build V26.12.20
+**Fixed**
+- **Web — Sign out works straight away.** Clicking Sign out could leave you looking at the same page until you refreshed. It now takes you to the sign-in page straight away, within a few seconds even if your server doesn't answer, and other buttons and messages that sometimes did nothing right after signing in work again.
+- Minor bug fixes.
+
 ### Build V26.12.19
 **Fixed**
 - **All apps — The admin account can always sign out.** A TV or browser signed in with your server's admin account had no Sign out button, so there was no way to switch it back to your own account. The admin account now always has Sign out and Change server, also in the TV apps you already have, as soon as your server is updated.
