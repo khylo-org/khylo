@@ -2,6 +2,13 @@
 
 ## December 2026
 
+### Build V26.12.21
+**Fixed**
+- **Web — Every episode shows on a show's page.** Some shows were missing episodes, or said "Nothing in this season yet": very short episodes, shows with words like "Extras" in their name, and daily shows whose episodes have a date instead of a number. A show's page now lists every episode your server has.
+- **Web — Display settings open again.** Settings > Display, and Display & audio in the profile menu, could keep loading for ever. They open straight away now.
+- **Server — Skipping through MP4 and MKV films lands in the right place.** Jumping ahead or back in an MP4, MOV or MKV film could start a few seconds, or even half a minute, away from where you chose, or play a few seconds twice. Most MP4, MOV and MKV films now start right where you chose.
+- Minor bug fixes.
+
 ### Build V26.12.20
 **Fixed**
 - **Web — Sign out works straight away.** Clicking Sign out could leave you looking at the same page until you refreshed. It now takes you to the sign-in page straight away, within a few seconds even if your server doesn't answer, and other buttons and messages that sometimes did nothing right after signing in work again.
