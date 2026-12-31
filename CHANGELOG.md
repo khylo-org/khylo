@@ -2,6 +2,10 @@
 
 ## December 2026
 
+### Build V26.12.22
+**Fixed**
+- Minor bug fixes.
+
 ### Build V26.12.21
 **Fixed**
 - **Web — Every episode shows on a show's page.** Some shows were missing episodes, or said "Nothing in this season yet": very short episodes, shows with words like "Extras" in their name, and daily shows whose episodes have a date instead of a number. A show's page now lists every episode your server has.
